@@ -15,9 +15,10 @@ A Laravel package for managing signup forms and submissions for individuals and 
 
 ```bash
 composer require darvis/manta-signup
-php artisan manta-signup:install
+php artisan manta-signup:install --migrate
 ```
 
+Optioneel, voor het seeden van test data:
 ```bash
 php artisan manta-signup:seed --with-navigation --force
 ```
@@ -25,10 +26,10 @@ php artisan manta-signup:seed --with-navigation --force
 ### Basic Usage
 
 ```php
-use Darvis\Mantasignup\Models\signup;
+use Darvis\MantaSignup\Models\Signup;
 
 // Create a signup submission
-$signup = signup::create([
+$signup = Signup::create([
     'firstname' => 'John',
     'lastname' => 'Doe',
     'email' => 'john@example.com',

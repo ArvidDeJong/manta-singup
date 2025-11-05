@@ -28,10 +28,10 @@ The same applies to signup form submissions:
 ### Creating Signup Forms
 
 ```php
-use Darvis\Mantasignup\Models\signup;
+use Darvis\MantaSignup\Models\Signup;
 
 // Create new signup form
-$signupForm = signup::create([
+$signupForm = Signup::create([
     'title' => 'General Signup Form',
     'subtitle' => 'Get in touch with us',
     'content' => 'Please fill out the form below...',
@@ -42,10 +42,10 @@ $signupForm = signup::create([
 ### Handling Submissions
 
 ```php
-use Darvis\Mantasignup\Models\signupSubmission;
+use Darvis\MantaSignup\Models\SignupSubmission;
 
 // Add submission
-$submission = signupSubmission::create([
+$submission = SignupSubmission::create([
     'firstname' => 'John',
     'lastname' => 'Doe',
     'email' => 'john@example.com',
@@ -60,7 +60,7 @@ For frontend signup forms, you can use the submission model directly:
 
 ```php
 // In your controller
-use Darvis\Mantasignup\Models\signupSubmission;
+use Darvis\MantaSignup\Models\SignupSubmission;
 use Illuminate\Http\Request;
 
 public function store(Request $request)
@@ -73,7 +73,7 @@ public function store(Request $request)
         'comment' => 'required|string',
     ]);
 
-    signupSubmission::create($validated);
+    SignupSubmission::create($validated);
     
     return response()->json(['message' => 'Message sent successfully']);
 }

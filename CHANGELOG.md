@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2025-11-05
+
+### Added
+
+- **LICENSE.md** - Added MIT license file that was referenced in README but missing
+- **CONTRIBUTING.md** - Added comprehensive contributing guidelines
+  - Development setup instructions
+  - Code style guidelines
+  - Pull request process
+  - Testing requirements
+  - Issue reporting guidelines
+
+### Fixed
+
+- **Namespace Consistency** - Corrected namespace inconsistencies across all documentation
+  - Changed `Darvis\Mantasignup` to `Darvis\MantaSignup` in all documentation files
+  - Updated README.md, usage.md, api.md, database.md, troubleshooting.md, and project.md
+  - Ensured consistency with actual codebase namespace
+
+- **Model Name Consistency** - Standardized model names throughout documentation
+  - Changed `signup::` to `Signup::` in all code examples
+  - Changed `signupSubmission` to `SignupSubmission` in all references
+  - Updated all documentation files to match actual model class names
+
+- **Installation Instructions** - Improved installation commands in README
+  - Added `--migrate` option to installation command
+  - Clarified that seeding is optional
+  - Better alignment with actual InstallCommand functionality
+
+### Changed
+
+- **Documentation Structure** - Enhanced project.md with correct naming conventions
+  - Updated all model references to use proper PascalCase naming
+  - Corrected service provider name from `signupServiceProvider` to `SignupServiceProvider`
+  - Improved consistency with actual file structure
+
 ## [1.0.0] - 2025-09-10
 
 ### Added

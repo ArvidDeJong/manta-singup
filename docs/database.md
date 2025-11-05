@@ -103,10 +103,10 @@ The migration creates the following indexes:
 ### Signup Model
 
 ```php
-use Darvis\Mantasignup\Models\signup;
+use Darvis\MantaSignup\Models\Signup;
 
 // Example usage
-$signup = signup::create([
+$signup = Signup::create([
     'firstname' => 'John',
     'lastname' => 'Doe',
     'email' => 'john@example.com',
@@ -115,9 +115,9 @@ $signup = signup::create([
 ]);
 
 // Query examples
-$activeSignups = signup::where('active', true)->get();
-$recentSignups = signup::orderBy('created_at', 'desc')->limit(10)->get();
-$signupsByCompany = signup::where('company_id', 1)->get();
+$activeSignups = Signup::where('active', true)->get();
+$recentSignups = Signup::orderBy('created_at', 'desc')->limit(10)->get();
+$signupsByCompany = Signup::where('company_id', 1)->get();
 ```
 
 ## Data Types

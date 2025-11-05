@@ -195,7 +195,7 @@ If you're running out of memory:
 
 ## Common Error Messages
 
-### "Class 'Darvis\Mantasignup\Models\signup' not found"
+### "Class 'Darvis\MantaSignup\Models\Signup' not found"
 
 **Solution:**
 ```bash

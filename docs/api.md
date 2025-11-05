@@ -9,10 +9,10 @@ This document describes the API endpoints and programmatic usage of the Manta Si
 The main model for signup form submissions.
 
 ```php
-use Darvis\Mantasignup\Models\signup;
+use Darvis\MantaSignup\Models\Signup;
 
 // Create a new signup
-$signup = signup::create([
+$signup = Signup::create([
     'firstname' => 'John',
     'lastname' => 'Doe',
     'email' => 'john@example.com',
@@ -21,9 +21,9 @@ $signup = signup::create([
 ]);
 
 // Find signups
-$signup = signup::find(1);
-$signups = signup::where('active', true)->get();
-$recentSignups = signup::latest()->take(10)->get();
+$signup = Signup::find(1);
+$signups = Signup::where('active', true)->get();
+$recentSignups = Signup::latest()->take(10)->get();
 
 // Update signup
 $signup->update([
@@ -40,26 +40,26 @@ $signup->delete();
 
 ```php
 // Active signups only
-signup::active()->get();
+Signup::active()->get();
 
 // By company
-signup::where('company_id', 1)->get();
+Signup::where('company_id', 1)->get();
 
 // Recent submissions
-signup::recent()->get();
+Signup::recent()->get();
 
 // Search by email
-signup::where('email', 'like', '%@example.com')->get();
+Signup::where('email', 'like', '%@example.com')->get();
 ```
 
 ### Relationships
 
 ```php
 // Get signup with files (if using uploads)
-$signup = signup::with('uploads')->find(1);
+$signup = Signup::with('uploads')->find(1);
 
 // Get signup creator
-$signup = signup::with('creator')->find(1);
+$signup = Signup::with('creator')->find(1);
 ```
 
 ## REST API Endpoints
@@ -84,7 +84,7 @@ Route::get('/signup-forms', [SignupController::class, 'forms']);
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Darvis\Mantasignup\Models\signup;
+use Darvis\MantaSignup\Models\Signup;
 use Illuminate\Http\JsonResponse;
 
 class SignupController extends Controller
@@ -109,7 +109,7 @@ class SignupController extends Controller
         $validated['ip'] = $request->ip();
         $validated['active'] = true;
 
-        $signup = signup::create($validated);
+        $signup = Signup::create($validated);
 
         return response()->json([
             'message' => 'Signup form submitted successfully',
@@ -122,7 +122,7 @@ class SignupController extends Controller
      */
     public function forms(): JsonResponse
     {
-        $forms = signup::active()
+        $forms = Signup::active()
             ->select('id', 'title', 'subtitle', 'content')
             ->get();
 
@@ -134,7 +134,7 @@ class SignupController extends Controller
      */
     public function show(int $id): JsonResponse
     {
-        $signup = signup::findOrFail($id);
+        $signup = Signup::findOrFail($id);
 
         return response()->json($signup);
     }
@@ -193,17 +193,17 @@ $rules = [
 ### Model Events
 
 ```php
-use Darvis\Mantasignup\Models\signup;
+use Darvis\MantaSignup\Models\Signup;
 
 // Listen for signup creation
-signup::created(function ($signup) {
+Signup::created(function ($signup) {
     // Send notification email
     Mail::to(config('manta-signup.email.default_receivers'))
         ->send(new SignupSubmissionMail($signup));
 });
 
 // Listen for signup updates
-signup::updated(function ($signup) {
+Signup::updated(function ($signup) {
     // Log the update
     Log::info('Signup updated', ['id' => $signup->id]);
 });
@@ -215,7 +215,7 @@ signup::updated(function ($signup) {
 
 ```php
 // Store custom data in option fields
-$signup = signup::create([
+$signup = Signup::create([
     'firstname' => 'John',
     'lastname' => 'Doe',
     'email' => 'john@example.com',
@@ -236,7 +236,7 @@ $metadata = json_decode($signup->option_3, true);
 
 ```php
 // Store complex data in JSON field
-$signup = signup::create([
+$signup = Signup::create([
     'firstname' => 'John',
     'lastname' => 'Doe',
     'email' => 'john@example.com',
@@ -255,7 +255,7 @@ $signup = signup::create([
 ]);
 
 // Query JSON data
-$salesSignups = signup::whereJsonContains('data->custom_fields->department', 'sales')->get();
+$salesSignups = Signup::whereJsonContains('data->custom_fields->department', 'sales')->get();
 ```
 
 ## Bulk Operations
@@ -284,14 +284,14 @@ $signups = [
     ]
 ];
 
-signup::insert($signups);
+Signup::insert($signups);
 ```
 
 ### Bulk Update
 
 ```php
 // Mark all signups from specific company as processed
-signup::where('company', 'Example Corp')
+Signup::where('company', 'Example Corp')
     ->update(['comment_internal' => 'Processed by sales team']);
 ```
 
@@ -304,7 +304,7 @@ use League\Csv\Writer;
 
 public function exportSignups()
 {
-    $signups = signup::select([
+    $signups = Signup::select([
         'firstname', 'lastname', 'email', 'phone', 
         'company', 'subject', 'comment', 'created_at'
     ])->get();

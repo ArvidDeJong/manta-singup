@@ -19,7 +19,7 @@ The **darvis/manta-signup** module is a Laravel package designed to integrate wi
 - **Name**: darvis/manta-signup
 - **Type**: Laravel Library Package
 - **License**: MIT
-- **Namespace**: `Darvis\Mantasignup`
+- **Namespace**: `Darvis\MantaSignup`
 
 ## Project Structure
 
@@ -38,16 +38,16 @@ manta-signup/
 │   └── web.php                        # Route definitions
 ├── src/
 │   ├── Models/
-│   │   ├── signup.php      # Main model for signup forms
-│   │   └── signupSubmission.php # Model for submissions
-│   └── signupServiceProvider.php # Service provider
+│   │   ├── Signup.php      # Main model for signup forms
+│   │   └── SignupSubmission.php # Model for submissions
+│   └── SignupServiceProvider.php # Service provider
 ├── composer.json                      # Package configuration
 └── README.md                         # Basic documentation
 ```
 
 ## Core Functionality
 
-### 1. signup Model
+### 1. Signup Model
 
 The main model for managing signup forms.
 
@@ -65,7 +65,7 @@ The main model for managing signup forms.
 - SEO fields (seo_title, seo_description, slug)
 - Specific fields (data as JSON)
 
-### 2. signupSubmission Model
+### 2. SignupSubmission Model
 
 Model for managing signup form submissions.
 
@@ -87,7 +87,7 @@ Model for managing signup form submissions.
 
 ### Service Provider Configuration
 
-The `signupServiceProvider` handles:
+The `SignupServiceProvider` handles:
 
 1. **Configuration merge**: Loads package configuration into Laravel
 2. **Asset publishing**:
@@ -115,7 +115,7 @@ The routes file shows integration with Livewire v3 components:
 - `signupUpload`: File management
 - `signupSettings`: Module settings
 
-**For signupSubmission:**
+**For SignupSubmission:**
 
 - `signupSubmissionList`: Overview of submissions
 - `signupSubmissionCreate`: New submission
